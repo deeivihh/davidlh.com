@@ -1,19 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
-
-export type MediaItem = {
-  type: "video" | "img" | "youtube";
-  src: string;
-  title?: string;
-};
-
-type CarouselProps = {
-  media: MediaItem[];
-  setActive: (item: MediaItem) => void;
-  renderMedia: (item: MediaItem, isMax?: boolean) => React.ReactNode;
-  isVisible?: boolean;
-};
+import { CarouselProps, MediaItem } from "../utils/types";
 
 export default function Carousel({
   media,
