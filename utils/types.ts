@@ -4,6 +4,7 @@ export type Project = {
   href?: string;
   media: MediaItem[];
   awarded?: boolean;
+  awarded_url?: string;
 };
 
 export type LikeItem = {

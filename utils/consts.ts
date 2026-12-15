@@ -14,6 +14,7 @@ export const products: Project[] = [
       { type: "img", src: "/projects/mepuedoquedar-es/2.jpg" },
     ] as MediaItem[],
     awarded: true,
+    awarded_url: "https://datosabiertos.jcyl.es/web/jcyl/RISP/es/Plantilla100/1285697919826/_/_/_",
   },
   {
     title: "Dione",

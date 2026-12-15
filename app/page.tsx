@@ -175,7 +175,7 @@ export default function Home() {
                         <div className="flex items-center justify-start">
                         {project.awarded && (
                           <div className="z-50 mr-2">
-                            <span className="text-xs font-semibold bg-[#EFCB64] border border-white/20 px-1.5 py-0.5 mr-2.5">Awarded</span>
+                            <a href={project.awarded_url || ""} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold bg-[#EFCB64] border border-white/20 px-1.5 py-0.5 mr-2.5">Awarded</a>
                             -
                           </div>
                         )}
