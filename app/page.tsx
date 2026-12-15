@@ -280,6 +280,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        {articles.length > 0 && (
         <section className="px-0.5 w-full flex flex-col gap-4">
           <span className="uppercase font-bold text-sm">Articles</span>
           <div className="flex flex-col gap-2">
@@ -326,6 +327,7 @@ export default function Home() {
             </ul>
           </div>
         </section>
+        )}
 
         <AnimatePresence>
           {active && (
