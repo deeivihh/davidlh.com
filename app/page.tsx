@@ -23,6 +23,7 @@ export default function Home() {
   const [isContactHovered, setIsContactHovered] = useState(false);
   const timer = useRef<NodeJS.Timeout | null>(null);
   const resetMessageTimer = useRef<NodeJS.Timeout | null>(null);
+  const lastAwardConfettiAt = useRef(0);
   const shouldReduceMotion = useReducedMotion();
 
   const flash = (text: string) => {
@@ -46,10 +47,10 @@ export default function Home() {
     }
   };
 
-  const handleAwardConfetti = async (
-    event: React.MouseEvent<HTMLAnchorElement> | React.FocusEvent<HTMLAnchorElement>,
-  ) => {
-    if (shouldReduceMotion) return;
+  const handleAwardConfetti = async (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const now = Date.now();
+    if (shouldReduceMotion || now - lastAwardConfettiAt.current < 1800) return;
+    lastAwardConfettiAt.current = now;
 
     const rect = event.currentTarget.getBoundingClientRect();
     const origin = {
@@ -206,7 +207,6 @@ export default function Home() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onMouseEnter={handleAwardConfetti}
-                              onFocus={handleAwardConfetti}
                               className="text-xs font-semibold bg-[#EFCB64] border border-white/20 px-1.5 py-0.5 mr-2.5"
                             >
                               Awarded
