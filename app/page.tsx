@@ -201,7 +201,7 @@ export default function Home() {
                       {project.href ? (
                         <div className="flex items-center justify-start">
                         {project.awarded && (
-                          <div className="relative z-[100] mr-2">
+                          <div className="relative mr-2">
                             <a
                               href={project.awarded_url || ""}
                               target="_blank"
@@ -380,7 +380,7 @@ export default function Home() {
               tabIndex={0}
               role="button"
               aria-label="Close preview"
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 cursor-zoom-out bg-black"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 cursor-zoom-out bg-black/90 backdrop-blur-xl"
             >
               <m.div
                 initial={{
@@ -406,7 +406,7 @@ export default function Home() {
                 }}
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.stopPropagation()}
-                className="relative z-10 cursor-default overflow-visible max-w-full max-h-[90svh] flex items-center justify-center"
+                className="relative z-10 cursor-default overflow-visible max-w-full max-h-[90svh] flex items-center justify-center border"
               >
                 {renderMedia(active, true)}
               </m.div>
