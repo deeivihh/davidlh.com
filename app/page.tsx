@@ -103,7 +103,7 @@ export default function Home() {
       return <Video src={item.src} isMax={isMax} />;
     }
     if (item.type === "youtube") {
-      return <YouTubeEmbed videoId={item.src} title={item.title ?? "Honda — Keep Up"} />;
+      return <YouTubeEmbed videoId={item.src} title={item.title} />;
     }
     return (
       <img
@@ -380,7 +380,9 @@ export default function Home() {
               tabIndex={0}
               role="button"
               aria-label="Close preview"
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 cursor-zoom-out bg-black/90 backdrop-blur-xl"
+              className={`fixed inset-0 z-50 flex items-center justify-center p-4 cursor-zoom-out ${
+                active.type === "youtube" ? "bg-black" : "bg-black/90 backdrop-blur-xl"
+              }`}
             >
               <m.div
                 initial={{
@@ -406,7 +408,7 @@ export default function Home() {
                 }}
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.stopPropagation()}
-                className="relative z-10 cursor-default overflow-visible max-w-full max-h-[90svh] flex items-center justify-center border"
+                className={`relative z-10 cursor-default overflow-visible max-w-full max-h-[90svh] flex items-center justify-center ${active.type === "youtube" ? "" : "border"}`}
               >
                 {renderMedia(active, true)}
               </m.div>
