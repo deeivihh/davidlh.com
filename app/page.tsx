@@ -46,6 +46,32 @@ export default function Home() {
     }
   };
 
+  const handleAwardConfetti = async (
+    event: React.MouseEvent<HTMLAnchorElement> | React.FocusEvent<HTMLAnchorElement>,
+  ) => {
+    if (shouldReduceMotion) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const origin = {
+      x: (rect.left + rect.width / 2) / window.innerWidth,
+      y: rect.top / window.innerHeight,
+    };
+    const { default: confetti } = await import("canvas-confetti");
+
+    confetti({
+      particleCount: 40,
+      angle: 90,
+      spread: 85,
+      startVelocity: 30,
+      gravity: 1.1,
+      ticks: 180,
+      origin,
+      colors: ["#EFCB64", "#F5D76E", "#D9A923", "#FFD95A", "#FFF0B3"],
+      zIndex: 10000,
+      disableForReducedMotion: shouldReduceMotion ?? false,
+    });
+  };
+
   useEffect(() => () => {
     clearTimeout(timer.current!);
     clearTimeout(resetMessageTimer.current!);
@@ -174,8 +200,17 @@ export default function Home() {
                       {project.href ? (
                         <div className="flex items-center justify-start">
                         {project.awarded && (
-                          <div className="z-50 mr-2">
-                            <a href={project.awarded_url || ""} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold bg-[#EFCB64] border border-white/20 px-1.5 py-0.5 mr-2.5">Awarded</a>
+                          <div className="relative z-[100] mr-2">
+                            <a
+                              href={project.awarded_url || ""}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onMouseEnter={handleAwardConfetti}
+                              onFocus={handleAwardConfetti}
+                              className="text-xs font-semibold bg-[#EFCB64] border border-white/20 px-1.5 py-0.5 mr-2.5"
+                            >
+                              Awarded
+                            </a>
                             -
                           </div>
                         )}
